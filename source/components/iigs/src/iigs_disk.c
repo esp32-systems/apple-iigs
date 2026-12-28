@@ -39,6 +39,7 @@
 #define PRODOS_IN_ITS_OWN (0x400)                                                   // Where a ProDOS directory is, in each order
 #define PRODOS_IN_DOS   (0xB00)
 #define COPY_HEADER     (84)                                                        // DiskCopy's
+#define MAC_HEADER      (128)
 #define CALLS           (0x0A)                                                      // Phases that aren't next to each other, both on
 #define WRITING         (64 * MCH_SLOW)                                             // It has none left to write after this
 #define TO_SLOW(t)      ((t) / MCH_SLOW)
@@ -182,6 +183,10 @@ bool DSKReadHeader(DSKFILE *f,const uint8_t *data,int size) {
         if (kind == DSKFILE_PRODOS && blocks > 0 && blocks < 0x10000) length = blocks * IWM_BLOCK;  // and others have the length wrong.)
         f->kind = kind;f->at = at;f->size = (length == 0 || length > size - at) ? size - at : length;
         f->isProtected = data[FLAGS + 3] & 0x80;
+        return true;
+    }
+    if (size % 256 == MAC_HEADER && data[0] == 0 && data[1] > 0 && data[1] < 64) {  // It has been on a Mac, and starts with its name there.
+        f->at = MAC_HEADER;f->size = size - MAC_HEADER;f->isProtected = false;      // (Its kind is as it was, from its name.)
         return true;
     }
     if (size >= COPY_HEADER + IWM_SIZE && data[0] < 64 && data[82] == 1 && data[83] == 0 && data[64] == 0 && ((data[65] << 16) | (data[66] << 8) | data[67]) == IWM_SIZE) {

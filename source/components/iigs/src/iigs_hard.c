@@ -89,7 +89,7 @@ static void _Eject(HARD *h) {
  * @brief      Work out what it is from its start and size.
  */
 static bool _Measure(HARD *h,const char *name,const uint8_t *start,int size) {
-    DSKFILE f;
+    DSKFILE f = { DSKFILE_PRODOS };
     const char *type = strrchr(name,'.');
     if (type == NULL) return false;
     if (DSKReadHeader(&f,start,size)) {
