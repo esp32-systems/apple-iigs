@@ -22,7 +22,7 @@
 //          3       Swap : stop, and start its partner, which is the other of an even and odd pair
 //
 //      and asks for an interrupt, if it may. They are made one at a time, for all of the samples wanted, as that is quickest. One that
-//      starts another that was already done does the rest of that as well.
+//      starts another that was already done does the rest of that as well. With Sync it is a sample at a time.
 //
 
 #include <string.h>
@@ -150,12 +150,19 @@ static void KEEPINRAM(_Make)(ES5503 *e,int n,int32_t *stereo,int from,int to) {
     o->at = at;o->data = d;
 }
 
-void KEEPINRAM(ESRun)(ES5503 *e,int32_t *stereo,int samples) {
+static void KEEPINRAM(_Run)(ES5503 *e,int32_t *stereo,int samples) {
     for (int n = 0;n < e->enabled;n++) {
         const int from = e->o[n].from;
         e->o[n].from = 0;
         if (!(e->o[n].control & HALTED)) _Make(e,n,stereo,from,samples);
     }
+}
+
+void KEEPINRAM(ESRun)(ES5503 *e,int32_t *stereo,int samples) {
+    bool isSync = false;                                                            // Few programs use this, where one changes another at any sample
+    for (int n = 0;n < e->enabled;n++) if ((e->o[n].control & 7) == SYNC << 1) isSync = true;
+    if (!isSync) { _Run(e,stereo,samples);return; }
+    for (int i = 0;i < samples;i++) _Run(e,stereo + i * 2,1);
 }
 
 int KEEPINRAM(ESNext)(const ES5503 *e,int most) {

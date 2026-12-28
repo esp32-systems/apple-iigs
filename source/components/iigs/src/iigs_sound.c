@@ -31,7 +31,7 @@
 #define CLOCKS_EACH     (4)                                                         // Of the machine's in one of the Ensoniq's 7.159MHz
 #define MOST_MADE       (32)                                                        // Samples of it at a time
 #define SAMPLE_TIME     (MCH_CLOCK / MCH_SOUND_RATE)                                // 640
-#define SCALE           (5)                                                         // Shift : one oscillator, at its loudest, is 1/8 of all there is
+#define SCALE           (3)                                                         // Shift : one oscillator, at its loudest, is 1/8 of all there is
 #define SPEAKER         (9000)
 #define BUSY            (0x80)
 enum { IS_MEMORY = 0x40,GOES_ON = 0x20,VOLUME = 0x0F };                             // $C03C
