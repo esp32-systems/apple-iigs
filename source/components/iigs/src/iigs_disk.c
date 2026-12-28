@@ -175,11 +175,11 @@ static uint32_t _Long(const uint8_t *p) { return p[0] | (p[1] << 8) | (p[2] << 1
  */
 bool DSKReadHeader(DSKFILE *f,const uint8_t *data,int size) {
     enum { IMAGE_HEADER = 64,KIND = 0x0C,FLAGS = 0x10,BLOCKS = 0x14,AT = 0x18,LENGTH = 0x1C };
-    if (size >= IMAGE_HEADER && memcmp(data,"2IMG",4) == 0) {
+    if (size >= IMAGE_HEADER && (memcmp(data,"2IMG",4) == 0 || memcmp(data,"GMI2",4) == 0)) { // (One program had it backwards,
         const uint32_t kind = _Long(data + KIND),at = _Long(data + AT),blocks = _Long(data + BLOCKS);
         uint32_t length = _Long(data + LENGTH);
         if (kind > DSKFILE_NIBBLES || at < IMAGE_HEADER || at >= (uint32_t)size) return false;
-        if (length == 0 && kind == DSKFILE_PRODOS && blocks < 0x10000) length = blocks * IWM_BLOCK; // (Some don't say)
+        if (kind == DSKFILE_PRODOS && blocks > 0 && blocks < 0x10000) length = blocks * IWM_BLOCK;  // and others have the length wrong.)
         f->kind = kind;f->at = at;f->size = (length == 0 || length > size - at) ? size - at : length;
         f->isProtected = data[FLAGS + 3] & 0x80;
         return true;
