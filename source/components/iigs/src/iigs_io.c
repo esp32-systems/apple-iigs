@@ -83,9 +83,24 @@ void KEEPINRAM(IOEndLine)(int line) {
 
 static uint8_t _Flag(bool on) { return (on ? 0x80 : 0) | (ADBReadKey(&iigs.adb) & 0x7F); }
 
-static int _Cycle(void) { return (int)((MCHNow() - mchLineAt) / MCH_SLOW) % 65; }
+/**
+ * @brief      Where the beam was as this cycle began. It can be on the next line already, as an instruction isn't stopped half way.
+ * @return     The line. *cycle is 0 to 64.
+ */
+static int _Beam(int *cycle) {
+    int line = mchLine,t = (int)(MCHNow() - mchLineAt) - MCH_SLOW;
+    if (t < 0) { t += MCH_LINE;line = (line == 0) ? MCH_LINES - 1 : line - 1; }
+    while (t >= MCH_LINE) { t -= MCH_LINE;line = (line == MCH_LINES - 1) ? 0 : line + 1; }
+    *cycle = t / MCH_SLOW;
+    if (*cycle > 64) *cycle = 64;
+    return line;
+}
 
-static int _Vertical(void) { return (mchLine < 256) ? mchLine + 0x100 : mchLine - 256 + 0xFA; }
+static uint8_t _Counter(bool isDown) {                                              // $C02E, or $C02F for the low bit of it and across
+    int cycle;
+    const int line = _Beam(&cycle),down = (line < 256) ? line + 0x100 : line - 256 + 0xFA;
+    return isDown ? down >> 1 : ((down & 1) << 7) | ((cycle == 0) ? 0 : 0x3F + cycle);
+}
 
 static uint8_t _State(void) {                                                       // $C068
     return (sw.isAuxZero ? 0x80 : 0) | (sw.isPage2 ? 0x40 : 0) | (sw.isAuxRead ? 0x20 : 0) | (sw.isAuxWrite ? 0x10 : 0) | (sw.isCardROM ? 0x08 : 0)
@@ -174,8 +189,7 @@ uint8_t KEEPINRAM(IOPeek)(int reg) {
         case 0x29: return sw.newVideo;
         case 0x2B: return sw.language;
         case 0x2D: return sw.slots;
-        case 0x2E: return _Vertical() >> 1;
-        case 0x2F: { const int c = _Cycle();return ((_Vertical() & 1) << 7) | ((c == 0) ? 0 : 0x3F + c); }
+        case 0x2E: case 0x2F: return _Counter(reg == 0x2E);
         case 0x31: return sw.diskReg;
         case 0x33: return RTCGetData(&iigs.rtc);
         case 0x34: return sw.border;
