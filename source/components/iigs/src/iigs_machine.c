@@ -90,9 +90,9 @@ static void KEEPINRAM(_Border)(int at) {
 static void KEEPINRAM(_Line)(bool draw) {
     const int64_t end = mchLineAt + MCH_LINE;
     const bool isPicture = draw && mchLine < VID_LINES;
-    if (isPicture && (sw.newVideo & VIDEO_SUPER)) {
-        MCHRunTo(mchLineAt + SUPER_AT);
-        if (sw.newVideo & VIDEO_SUPER) {
+    if (mchLine < VID_LINES && (sw.newVideo & VIDEO_SUPER)) {                       // It stops there if it isn't drawn too, or drawing would
+        MCHRunTo(mchLineAt + SUPER_AT);                                             // change when things happen.
+        if (isPicture && (sw.newVideo & VIDEO_SUPER)) {
             row.kind = VID_SUPER;row.row = mchLine + VID_ABOVE;row.border = sw.border & 15;row.scb = memSlow[LINE_CONTROL + mchLine];row.isMono = sw.mono;
             memcpy(row.u.super.palette,memSlow + PALETTES + (row.scb & 15) * 32,32);
             memcpy(row.u.super.pixels,memSlow + SUPER_PIXELS + mchLine * 160,160);
