@@ -3,6 +3,7 @@
 ## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/apple-iigs`** : the ROMs in `/apple-iigs/system`, which were in `/roms`. It was `/iigs` for the rest. Move yours, or it won't find them.
+- **The menu's lists start in `/apple-iigs`**, if it is there and nothing has been chosen yet, and not at the top of the card.
 - **The network code follows a page that has moved on the PC too**, as it does on the board. Nothing here opens pages yet.
 
 ## 28th December 2026 : version 1.1
