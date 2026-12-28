@@ -200,7 +200,7 @@ void MCHAdjustTurbo(int taken,int most) {
 static uint32_t _RealSeconds(void) {                                                // Local time, from the start of 1904
     const time_t now = time(NULL);
     struct tm t;
-    localtime_r(&now,&t);
+    t = *localtime(&now);
     int year = t.tm_year + 1900,days = t.tm_yday + (year - 1904) * 365 + (year - 1901) / 4;
     return (uint32_t)days * 86400 + t.tm_hour * 3600 + t.tm_min * 60 + t.tm_sec;
 }
