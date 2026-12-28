@@ -30,7 +30,7 @@ JOYSTICK = { "up":1,"down":2,"left":4,"right":8,"fire":16,"fire2":32 }
 PLAYERS = { "1":"1","2":"2" }
 DRIVES = { "1":"0","2":"1","s1":"2","s2":"3","h1":"4","h2":"5","h3":"6","h4":"7" }
 MEMORIES = { "sound":("PEEKS",None,"the sound chip's 64K"),"voices":("PEEKD",None,"the sound chip's 256 registers"),"battery":("PEEKB",None,"the battery's 256 bytes") }
-START_DIRECTORY = "/iigs"
+START_DIRECTORY = "/apple-iigs"
 
 ALIASES.update({ "break":"resetkey" })
 

@@ -191,7 +191,7 @@ void MCHAdjustTurbo(int taken,int most) {
 #ifdef RUNTIME
 #define DIRECTORY       ""
 #else
-#define DIRECTORY       "/iigs"
+#define DIRECTORY       "/apple-iigs"
 #endif
 #define SAVE_AFTER      (120)                                                       // Frames
 

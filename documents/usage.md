@@ -62,7 +62,7 @@ A USB gamepad is a joystick, and a second one is the other. In the menu, "Arrow 
 
 ## The menu
 
-Arrow keys move and change, and Return chooses. What you choose is kept in `iigs.cfg`, which is in `/iigs` on the board.
+Arrow keys move and change, and Return chooses. What you choose is kept in `iigs.cfg`, which is in `/apple-iigs` on the board.
 
 - **Model** and **Memory** : they change when it restarts.
 - **Control Panel** : Apple's own, for the time, colours, slots and so on. It is the first thing in the list that comes up : the arrow keys move to it.

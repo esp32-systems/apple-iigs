@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/iigs.cfg"
 #else
-#define DIRECTORY       "/iigs"
-#define FILE_NAME       "/iigs/iigs.cfg"                                                      // The rest of the card is for other things.
+#define DIRECTORY       "/apple-iigs"
+#define FILE_NAME       "/apple-iigs/iigs.cfg"                                                      // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 #define USUAL_VOLUME    (70)
