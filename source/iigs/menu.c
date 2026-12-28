@@ -128,6 +128,9 @@ static void _ChangeSpeed(int direction) { MCHSetSpeed(MCHGetSpeed() == 1 ? 0 : 1
 static void _Volume(char *buffer,int size) { snprintf(buffer,size,"%d%%",SETGetVolume()); }
 static void _ChangeVolume(int direction) { SETSetVolume((SETGetVolume() / 10 * 10 + direction * 10 + 110) % 110); }
 
+static void _Stereo(char *buffer,int size) { snprintf(buffer,size,"%s",SNDGetStereo() ? "Stereo" : "Mono"); }
+static void _ChangeStereo(int direction) { SNDSetStereo(!SNDGetStereo()); }
+
 static void _FastDisk(char *buffer,int size) { snprintf(buffer,size,"%s",MCHGetFastDisk() ? "Fast" : "Real"); }
 static void _ChangeFastDisk(int direction) { MCHSetFastDisk(!MCHGetFastDisk()); }
 
@@ -202,12 +205,12 @@ static const ITEM items[] = {
     { "CPU",_Turbo,_ChangeTurbo,NULL },
     { "Speed",_Speed,_ChangeSpeed,NULL },
     { "Volume",_Volume,_ChangeVolume,NULL },
+    { "Sound",_Stereo,_ChangeStereo,NULL },
     { "Monitor",_Monitor,_ChangeMonitor,NULL },
     { "Shape",_Shape,_ChangeShape,NULL },
     { NULL,NULL,NULL,NULL },
     { "Arrow keys",_Arrows,_ChangeArrows,NULL },
     { "PC keyboard",_Keyboard,_ChangeKeyboard,NULL },
-    { NULL,NULL,NULL,NULL },
     { "Close",NULL,NULL,_Close }
 };
 

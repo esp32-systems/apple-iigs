@@ -106,6 +106,8 @@ void MCHDrawNextFrame(void);
 void MCHSetSpeed(int times);                                                        // 0 is flat out
 int MCHGetSpeed(void);
 void MCHSetFastDisk(int on);                                                        // Flat out while a disk is being read
+int SNDGetStereo(void);                                                             // Off, both sides get all of it, as without a card
+void SNDSetStereo(int on);
 int MCHGetFastDisk(void);
 bool MCHIsFlatOut(void);
 MCHSTATISTICS *MCHGetStatistics(void);

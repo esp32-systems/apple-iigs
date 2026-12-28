@@ -46,6 +46,7 @@ static int64_t outAt = 0;                                                       
 static int64_t toggles[TOGGLES];                                                    // When the speaker moved
 static int toggleCount = 0;
 static bool isOut = false;
+static bool isStereo = false;                                                       // It is only with a card
 
 #define RING            (8192)                                                      // Samples, a power of 2
 #define BEHIND_MS       (45)                                                        // More than two frames
@@ -118,7 +119,8 @@ static void KEEPINRAM(_Resample)(int64_t was,int time) {
         outAt += SAMPLE_TIME;
         const int part = (int)((outAt - was) * 256 / time);
         const int volume = sw.soundControl & VOLUME;
-        const int left = (esLast[0] + (esNow[0] - esLast[0]) / 256 * part) >> SCALE,right = (esLast[1] + (esNow[1] - esLast[1]) / 256 * part) >> SCALE;
+        int left = (esLast[0] + (esNow[0] - esLast[0]) / 256 * part) >> SCALE,right = (esLast[1] + (esNow[1] - esLast[1]) / 256 * part) >> SCALE;
+        if (!isStereo) left = right = left + right;
         const int s = (speaker + lastSpeaker) / 2;
         lastSpeaker = speaker;
         _Output(left * volume / VOLUME + s,right * volume / VOLUME + s);
@@ -150,6 +152,9 @@ void KEEPINRAM(SNDRunTo)(int64_t t) {
 }
 
 int64_t KEEPINRAM(SNDNext)(void) { return nextAt; }
+
+int SNDGetStereo(void) { return isStereo; }
+void SNDSetStereo(int on) { isStereo = on != 0; }
 
 void SNDSpeaker(void) {
     if (toggleCount >= TOGGLES) SNDRunTo(MCHNow());

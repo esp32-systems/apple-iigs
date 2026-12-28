@@ -51,6 +51,7 @@ static const struct {
     { "shape",0,1,VIDGetShape,VIDSetShape },
     { "turbo",0,1,MCHGetTurbo,MCHSetTurbo },
     { "volume",0,100,SETGetVolume,SETSetVolume },
+    { "stereo",0,1,SNDGetStereo,SNDSetStereo },                                     // As if it had a card for it
     { "monitor",0,PIC_MONITORS - 1,PICGetMonitor,PICSetMonitor },                   // PIC_COLOUR first
     { "fastdisk",0,1,MCHGetFastDisk,MCHSetFastDisk },
     { "arrowstick",0,1,KEYGetArrowStick,KEYSetArrowStick },

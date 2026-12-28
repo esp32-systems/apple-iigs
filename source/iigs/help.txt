@@ -6,6 +6,7 @@
   -model <m>       rom01 or rom03
   -memory <k>      how much, in K : 256 to 8192. A ROM 03 has at least 1024
   -shape <n>       0 as wide as a monitor's, 1 as wide as the display
+  -stereo          the sound as with a stereo card
   -turbo           the processor as fast as there is time for
   -realdisk        disks turn as slowly as they really do
   -speed <n>       run at n times the speed, 1-16 ; 0 is flat out

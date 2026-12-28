@@ -57,6 +57,7 @@ static void _Options(void) {
         #endif
         if (strcmp(option,"-turbo") == 0) MCHSetTurbo(true);
         if (strcmp(option,"-realdisk") == 0) MCHSetFastDisk(false);
+        if (strcmp(option,"-stereo") == 0) SNDSetStereo(true);
         if (strcmp(option,"-state") == 0) wantsState = true;
         if (value == NULL) continue;
         if (strcmp(option,"-model") == 0) _SetModel(value);
