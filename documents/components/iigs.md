@@ -31,4 +31,4 @@ Code that runs over from the language card's first bank to `E000` is in two plac
 
 - Core 0 has the processor, the sound chip and the lines' copies, and core 1 draws.
 - Banks `00` and `01`, `places` and the processor's tables are in internal memory, if `MEMTakeMemory()` gets it before the display does. The rest is in the slower PSRAM.
-- **It has never been run there.**
+- It runs at full speed, with 24% to 69% of core 0 used. A 50K block of its quick memory doesn't fit in internal RAM, and goes in the PSRAM : it says so when it starts.

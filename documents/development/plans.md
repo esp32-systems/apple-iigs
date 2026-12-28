@@ -19,8 +19,9 @@ Apple's IIgs of 1986, for the Olimex ESP32-P4-PC, Linux and Windows, by `/aux/sy
 - [x] Its own tests. The owner's disks, on the PC.
 - [x] It compiles for the board.
 - [x] The documents, and the reference's checklist.
-- [ ] On the board. (When the owner says that it can be used.)
-- [ ] Its repository, and version 1.0. (The owner's.)
+- [x] On the board, on 28th December 2026. ROM 03, a demo and a game, and GS/OS from a hard disk : full speed, with 24% of core 0 used at the least and 69% at the most.
+- [x] The owner tried it, and passed it for release.
+- [x] Its repository, and version 1.0.
 
 ## What each of the board's cores does
 
@@ -41,11 +42,3 @@ Banks 00 and 01, the memory maps, the processor's jump tables and the row that i
 - Colours that change in the middle of a super hi-res line.
 - The Ensoniq's interrupt from a 0 in its memory is up to a millisecond late.
 - AppleTalk. The serial chip does what the ROM and terminal programs want, and no more.
-
-## What to look at first on the board
-
-1. Does it start, with ROM 03 and no disk, and is the picture right and steady ?
-2. `control.py cores`, with "Check startup device!", then in GS/OS's Finder, then in a demo such as Modulae. Core 0 has to stay under 100% at 2.8MHz. If it doesn't, the first things to try are what is in internal memory, and how far `_Line()` runs at a time.
-3. Did it get its internal memory ? `MCHInitialise()` says so if not.
-4. The sound, with the same demo : no gaps.
-5. A USB mouse, keyboard and gamepad. Disks from the SD card, saved to and read back. The serial port. The menu's picture as the selection moves.

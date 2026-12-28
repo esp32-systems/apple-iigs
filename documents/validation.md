@@ -1,6 +1,19 @@
 # What it was checked with
 
-**All of it on a PC, on 27th and 28th December 2026. It has never been run on the board**, though it compiles for it without a warning.
+**On a PC, on 27th and 28th December 2026, but for the board's own part.**
+
+## On the board, on 28th December 2026
+
+ROM 03, with no disk, and with these. All at full speed, 60 frames a second.
+
+| | Of core 0 |
+| --- | --- |
+| "Check startup device!" | 24% |
+| Modulae, a demo | 35% |
+| Arkanoid, playing its introduction, with sound | 69% |
+| GS/OS 6.0.1's Finder, from a hard disk, with the mouse | 34% |
+
+The menu was used there as well. The owner tried it, and passed it for release.
 
 "Looked at" is pictures that were saved, by a script. Nobody has played anything, or listened to it.
 
@@ -50,7 +63,6 @@ Measured, in Nucleus, Modulae, Zany Golf and Wolfenstein 3D : it is there, and n
 
 ## Not tried
 
-- The board.
-- Listening. A real mouse, keyboard and gamepad.
+- On the board : ROM 01, 5.25 inch disks, and saving.
 - AppleWorks GS and other large programs, printing, and a terminal program.
 - A real `.woz`. `disk2`'s test makes one.

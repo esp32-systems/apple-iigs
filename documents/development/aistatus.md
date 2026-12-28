@@ -2,7 +2,7 @@
 
 For whoever picks this up. Read it first, then `plans.md`, whose boxes are ticked as each part is done.
 
-**28th December 2026** : all of it works on the PC (`../validation.md` says what was tried), and it compiles for the board, **where it has never been run**. That is next, when the owner says so : the end of `plans.md` has what to look at. There is no repository on GitHub, nor a release.
+**28th December 2026** : all of it works on the PC and the board (`../validation.md` says what was tried), and the owner has passed it for release as version 1.0.
 
 ## The rules
 

@@ -1,6 +1,6 @@
 # Changes
 
-## 28th December 2026 : not released yet
+## Version 1.0, 28th December 2026
 
-- **The first version**, on the PC. ROM 01 and ROM 03, 256K to 8M, 3.5 inch, 5.25 inch and hard disks, the Apple II's modes and super hi-res, the Ensoniq, the mouse and joysticks, serial, a menu and a debugger.
-- It compiles for the board, and hasn't been run there.
+- **The first version.** ROM 01 and ROM 03, 256K to 8M, 3.5 inch, 5.25 inch and hard disks, the Apple II's modes and super hi-res, the Ensoniq, the mouse and joysticks, serial, a menu and a debugger.
+- It runs on the board at full speed.

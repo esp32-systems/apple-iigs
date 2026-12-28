@@ -21,4 +21,4 @@
 
 ## On the board
 
-**It has never been run there.** It compiles. Its speed, sound and picture there aren't known.
+It runs at full speed : between 24% and 69% of one of the two processors was used by what was tried.
