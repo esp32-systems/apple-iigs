@@ -80,7 +80,11 @@ static uint8_t *_MakeSector(uint8_t *p,const uint8_t *data,int cylinder,int side
     return p;
 }
 
+/**
+ * @brief      A track, with what is left of it filled. A program that formats one writes more than it holds, and counts on how much it does.
+ */
 int GCRMake(uint8_t *to,const uint8_t *data,int cylinder,int side) {
+    static const uint16_t sizes[] = { 9517,8741,7945,7143,6356 };                   // 16 microseconds each, at 394 to 590 turns a minute
     const int count = GCRSectors(cylinder);
     const uint8_t *from = data + GCRFirst(cylinder,side) * IWM_BLOCK;
     int8_t order[12];
@@ -91,7 +95,8 @@ int GCRMake(uint8_t *to,const uint8_t *data,int cylinder,int side) {
     }
     uint8_t *p = to;
     for (int i = 0;i < count;i++) p = _MakeSector(_Fill(p,LEADER),from + order[i] * IWM_BLOCK,cylinder,side,order[i]);
-    return p - to;
+    memset(p,SYNC,to + sizes[cylinder >> 4] - p);
+    return sizes[cylinder >> 4];
 }
 
 /**
