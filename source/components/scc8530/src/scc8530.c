@@ -102,3 +102,11 @@ bool SCCReceive(SCC *s,int channel,uint8_t d) {
     c->in[c->added++ % SCC_WAITING] = d;
     return true;
 }
+
+int SCCGetFormat(const SCC *s,int channel,int clock,int *bits,int *parity) {
+    static const uint8_t sizes[4] = { 5,7,6,8 },times[4] = { 1,16,32,64 };
+    const uint8_t *wr = s->channel[channel].wr;
+    const bool isDivided = (wr[11] & 0x60) == 0x40;                                 // By its own generator, or else the crystal is what it receives with
+    *bits = sizes[(wr[5] >> 5) & 3];*parity = (wr[4] & 1) ? ((wr[4] & 2) ? 2 : 1) : 0;
+    return clock / times[wr[4] >> 6] / (isDivided ? 2 * ((wr[12] | (wr[13] << 8)) + 2) : 1);
+}

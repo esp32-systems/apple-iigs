@@ -34,6 +34,7 @@ uint8_t SCCReadControl(SCC *s,int channel);
 void SCCWriteControl(SCC *s,int channel,uint8_t d);
 uint8_t SCCReadData(SCC *s,int channel);
 void SCCWriteData(SCC *s,int channel,uint8_t d);
+int SCCGetFormat(const SCC *s,int channel,int clock,int *bits,int *parity);         // Its rate, from what its crystal is. Parity is 0 none, 1 odd, 2 even
 bool SCCReceive(SCC *s,int channel,uint8_t d);                                      // One has come. false : there is no room
 bool SCCHasRoom(const SCC *s,int channel);
 bool SCCInterrupt(const SCC *s);

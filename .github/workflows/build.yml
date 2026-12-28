@@ -90,11 +90,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: { name: iigs-windows, path: iigs }
-      - name: It runs
+      - name: It runs, and asks for its ROMs
         shell: bash
         run: |
           cd iigs && ./iigs.exe --help
-          mkdir card && ./iigs.exe -storage card -headless -speed 0 -frames 100 -dump dump.bin && test "$(wc -c <dump.bin)" = 131072
+          mkdir card && ./iigs.exe -storage card -headless -frames 5 >log.txt 2>&1 && exit 1
+          cat log.txt && grep "ROMs are needed" log.txt
 
   board:
     runs-on: ubuntu-24.04
@@ -131,5 +132,5 @@ jobs:
           mv iigs-windows iigs && zip -qr iigs-windows.zip iigs
           (cd iigs-board && zip -qr ../iigs-board.zip *)
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
-            --notes "It needs no ROMs. roms.md says where programs are. The board : esptool write-flash 0 iigs-board.bin, as install.md says" \
+            --notes "The ROMs aren't included : see roms.md. The board : esptool write-flash 0 iigs-board.bin, as install.md says" \
             iigs-linux/iigs-linux.tar.gz iigs-windows.zip iigs-board.zip iigs-board/iigs-board.bin

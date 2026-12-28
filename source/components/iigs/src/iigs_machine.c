@@ -128,6 +128,7 @@ void KEEPINRAM(MCHRunFrame)(bool draw) {
         _Line(draw);
         IOEndLine(mchLine);
         mchLineAt += MCH_LINE;
+        MCHStretch();
     }
     mchLine = 0;frame++;
     VIDEndFrame();
@@ -239,12 +240,27 @@ void MCHSaveBattery(void) {
     FSWrite(h,iigs.rtc.memory,RTC_MEMORY);FSClose(h);
 }
 
+#define SERIAL_CLOCK    (3686400)
+
+/**
+ * @brief      Set the board's serial port as the modem's is.
+ */
+static void _SetSerial(void) {
+    static int was = -1;
+    int bits,parity;
+    int rate = SCCGetFormat(&iigs.scc,1,SERIAL_CLOCK,&bits,&parity);
+    if (rate < 50 || bits < 7) { rate = 9600;bits = 8;parity = 0; }                 // It hasn't been set up yet.
+    const int is = rate * 64 + bits * 4 + parity;
+    if (is != was) { was = is;COMUartSetup(rate,bits,parity); }
+}
+
 void IOUpdate(void) {
     static int waited = 0;
     waited = iigs.rtc.isChanged ? waited + 1 : 0;
     if (waited >= SAVE_AFTER) { MCHSaveBattery();waited = 0; }
     const bool isOn = D2IsTurning(&iigs.disk,MCHNow() / MCH_SLOW);
     if (isOn != mchIsMotorOn) { mchIsMotorOn = isOn;MCHChooseSpeed(); }
+    _SetSerial();
     for (int d;SCCHasRoom(&iigs.scc,1) && (d = COMUartRead()) >= 0;) SCCReceive(&iigs.scc,1,d);
     IOCheck();
 }

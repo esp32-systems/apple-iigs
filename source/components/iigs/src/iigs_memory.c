@@ -152,6 +152,11 @@ void KEEPINRAM(MCHRunTo)(int64_t t) {
     }
 }
 
+/**
+ * @brief      The last slow cycle of a line is longer than the rest, so that there are 65 of them.
+ */
+void KEEPINRAM(MCHStretch)(void) { if (unit == MCH_SLOW) base += MCH_LINE - 65 * MCH_SLOW; }
+
 // *******************************************************************************************
 //
 //                                    What isn't in a page

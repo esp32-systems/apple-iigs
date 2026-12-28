@@ -47,6 +47,7 @@ uint8_t MEMCodeByte(int reg);                                                   
 //
 int64_t MCHNow(void);                                                               // To the cycle, while the processor uses something
 void MCHRunTo(int64_t t);
+void MCHStretch(void);
 void MCHStopBy(int64_t t);                                                          // Something is now to happen then, which may be sooner than it is being run to
 void MCHChooseSpeed(void);                                                          // After $C036, or a disk's motor
 void MCHSetUnit(int fast);                                                          // How long a quick cycle is : MCH_FAST, or less for turbo
