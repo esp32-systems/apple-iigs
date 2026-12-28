@@ -2,7 +2,7 @@
 
 ## Not released yet
 
-- **Its directories on the SD card have the same name as the project** : `/iigs` is now `/apple-iigs`. Rename yours, or it won't find your files.
+- **On the SD card, everything is in `/apple-iigs`** : the ROMs in `/apple-iigs/system`, which were in `/roms`. It was `/iigs` for the rest. Move yours, or it won't find them.
 - **The network code follows a page that has moved on the PC too**, as it does on the board. Nothing here opens pages yet.
 
 ## 28th December 2026 : version 1.1

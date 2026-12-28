@@ -48,7 +48,7 @@ def Machine(work,source,irq = "none",files = {}):
     rom = bytearray(0x20000)
     rom[0x1D000:] = code
     for a in range(0xC100,0xD000): rom[0x10000 + a] = a >> 8
-    where = os.path.join(work,"roms/apple-iigs")
+    where = os.path.join(work,"apple-iigs/system")
     os.makedirs(where,exist_ok = True)
     characters = bytearray(0x4000)
     for c in range(256): characters[c * 8:c * 8 + 8] = bytes((0,0x7F,0x55,0,0x01,0x40,0,0x7F))
