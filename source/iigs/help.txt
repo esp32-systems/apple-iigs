@@ -1,0 +1,24 @@
+  -start <path>    a disk on the storage, in the first drive that takes one of its size
+  -load <file>     the same, but a file on the PC. What is written to it isn't kept
+  -1 -2 <path>     a 3.5" disk (800K : .2mg .po .dsk .dc) in a drive
+  -s1 -s2 <path>   a 5.25" disk (.dsk .do .po .nib .woz .2mg)
+  -h1 to -h4 <path>  a hard disk (.hdv .po .2mg)
+  -model <m>       rom01 or rom03
+  -memory <k>      how much, in K : 256 to 8192. A ROM 03 has at least 1024
+  -shape <n>       0 as wide as a monitor's, 1 as wide as the display
+  -turbo           the processor as fast as there is time for
+  -realdisk        disks turn as slowly as they really do
+  -speed <n>       run at n times the speed, 1-16 ; 0 is flat out
+  -frames <n>      run for n frames, then close
+  -type <text>     type this once it has started. \n is Return
+  -do <text>       do things at frames : "300:t/PRINT_1| 400:m/20,-5 410:b/1 420:b/0" types, moves the mouse, and
+                   presses its button. Also p (Control Panel), k/<hex> (a character), j/<bits> (the joystick) and
+                   r/<bits> (Control-Reset, with 1 Command and 2 Option)
+  -screenshot <f>  save the display (a PPM file) when it closes
+  -shots <n> <f>   the same each n frames, with the frame's number in place of a % in its name
+  -dump <f>        save its first 128K of memory, then the slow 128K, when it closes
+  -state           say where the processor is when it closes
+  -samples <file>  save the sound : 16 bit samples, two channels, 48000Hz
+
+Print Screen is the menu, and Scroll Lock the debugger. Ctrl-Escape turns it off and on, and Ctrl-F12 is turbo.
+Left Alt is Command and Right Alt is Option. F12 is Control-Reset, and F11 the Control Panel.
