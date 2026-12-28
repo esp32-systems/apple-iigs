@@ -194,12 +194,27 @@ void MCHAdjustTurbo(int taken,int most) {
 #endif
 #define SAVE_AFTER      (120)                                                       // Frames
 
-static uint32_t _Seconds(void) {                                                    // Local time, from the start of 1904
+#define TOO_FAR         (2)                                                         // Seconds
+
+static uint32_t _RealSeconds(void) {                                                // Local time, from the start of 1904
     const time_t now = time(NULL);
     struct tm t;
     localtime_r(&now,&t);
     int year = t.tm_year + 1900,days = t.tm_yday + (year - 1904) * 365 + (year - 1901) / 4;
     return (uint32_t)days * 86400 + t.tm_hour * 3600 + t.tm_min * 60 + t.tm_sec;
+}
+
+/**
+ * @brief      Its clock goes with its own time, or a program that waits for a second would find it slow when it is run faster. It is put
+ *             right if it is behind, or if it's too far in front at the normal speed.
+ */
+static uint32_t _Seconds(void) {
+    static uint32_t start = 0;
+    static int64_t startAt = 0;
+    const uint32_t real = _RealSeconds(),is = start + (uint32_t)((MCHNow() - startAt) / MCH_CLOCK);
+    if (start != 0 && is + TOO_FAR >= real && (is <= real + TOO_FAR || MCHIsFlatOut() || MCHGetSpeed() != 1)) return is;
+    start = real;startAt = MCHNow();
+    return real;
 }
 
 static void _BatteryName(char *name,int size) { snprintf(name,size,"%s/battery%s.ram",DIRECTORY,(iigs.model == MODEL_ROM03) ? "03" : "01"); }

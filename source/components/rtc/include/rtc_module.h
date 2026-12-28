@@ -19,6 +19,7 @@ typedef struct {
     uint8_t memory[RTC_MEMORY];
     bool isChanged;                                                                 // The memory has been, since the machine last looked
     uint32_t (*seconds)(void);                                                      // The time : from the start of 1904
+    uint32_t offset;                                                                // What to add to it, once a program has set it
     uint32_t held;                                                                  // The time, as it was when its first byte was asked for
     uint8_t data;
     int state,what,at;

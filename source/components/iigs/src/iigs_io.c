@@ -248,7 +248,7 @@ void KEEPINRAM(IOWrite)(int reg,uint8_t d) {
         case 0x38: case 0x39: SCCWriteControl(&iigs.scc,(reg & 1) ? 0 : 1,d);IOCheck();break;
         case 0x3A: case 0x3B: SCCWriteData(&iigs.scc,(reg & 1) ? 0 : 1,d);IOCheck();break;
         case 0x3C: case 0x3D: case 0x3E: case 0x3F: SNDWriteReg(reg,d);break;
-        case 0x41: sw.interrupts = d & 0x1F;sw.happened &= d | ~(MEGA_QUARTER | MEGA_BLANK);_CheckMega();break;
+        case 0x41: sw.interrupts = d & 0x1F;_CheckMega();break;                  // (What has happened stays until $C047.)
         case 0x47: sw.happened = 0;_CheckMega();break;
         case 0x68: _SetState(d);break;
         case 0x70: _Touch(reg,true);break;
