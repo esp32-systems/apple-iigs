@@ -116,3 +116,7 @@ F3's kinds are the slow 128K and the Ensoniq's 64K.
 ## Controlling it from the PC
 
 `source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts disks, types, moves the mouse, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+
+## The launcher
+
+On a board with the launcher, which keeps several systems in its flash, **Shift-Pause goes to the launcher's menu**. The machine is stopped at once, as when the board is reset. Without the launcher it does nothing.
