@@ -38,7 +38,7 @@ typedef struct {
     uint8_t message;                                                                // or a message, if there are none
 } ADB;
 
-void ADBReset(ADB *a);
+void ADBReset(ADB *a);                                                               // Its memory stays, which is how the machine knows a restart from being turned on
 uint8_t ADBRead(ADB *a,int reg);                                                    // $C024 to $C027
 void ADBWrite(ADB *a,int reg,uint8_t d);
 void ADBKey(ADB *a,uint8_t character,uint8_t modifiers);                            // A key has been pressed, and gives this

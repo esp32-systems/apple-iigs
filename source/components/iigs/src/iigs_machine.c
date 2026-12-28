@@ -280,7 +280,7 @@ void MCHReset(void) {
     MEMReset(iigs.model,memory,banks);
     const int micro = (iigs.model == MODEL_ROM03) ? ROM_03_ADB : ROM_01_ADB;
     iigs.adb.version = (iigs.model == MODEL_ROM03) ? 6 : 5;iigs.adb.rom = roms[micro].data;iigs.adb.romSize = roms[micro].size;
-    memset(iigs.es.memory,0,ES_MEMORY);
+    memset(iigs.es.memory,0,ES_MEMORY);memset(iigs.adb.memory,0,sizeof(iigs.adb.memory));
     _LoadBattery();RTCReset(&iigs.rtc);
     PICSetCharacters(roms[ROM_CHARACTERS].data,PIC_ROM_IIGS);
     memset(&sw,0,sizeof(sw));

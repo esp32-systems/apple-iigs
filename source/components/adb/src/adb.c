@@ -33,7 +33,6 @@ enum { KEYBOARD = 2,MOUSE = 3 };                                                
 #define MOST_MOVED      (63)
 
 void ADBReset(ADB *a) {
-    memset(a->memory,0,sizeof(a->memory));
     a->key = a->mode = a->status = a->message = 0;a->modifiers = 0;a->isKeyDown = false;
     a->config[0] = (KEYBOARD << 4) | MOUSE;a->config[1] = 0;a->config[2] = 0x23;
     a->mouseX = a->mouseY = 0;a->isMouseReady = a->isMouseY = false;a->buttonsSeen = a->buttons;
