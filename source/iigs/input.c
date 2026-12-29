@@ -26,6 +26,9 @@
 #include "usb_keycodes.h"
 #include "input.h"
 #include "menu.h"
+#ifdef CPU_DEBUGGER
+#include "c816_debugger.h"
+#endif
 
 #define CTRL            (0x11)                                                      // Either
 #define ALT             (0x04)                                                      // The left one
@@ -41,6 +44,9 @@ static const char *actions = NULL;                                              
  */
 static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {
     if (isDown && MENKey(code)) return;
+    #ifdef CPU_DEBUGGER
+    if (isDown) DBGKeyPressed(code);
+    #endif
     if (code == KEY_ESC && (modifiers & CTRL) && !(modifiers & ALT)) { resetWanted |= isDown;return; }
     if (code == KEY_F12 && (modifiers & CTRL)) { turboWanted |= isDown;return; }
     KEYPressed(code,modifiers,isDown);
