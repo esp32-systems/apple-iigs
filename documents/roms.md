@@ -2,7 +2,7 @@
 
 It needs Apple's ROMs, which are still Apple's. None are here. MAME's `apple2gs.zip` has them, with these names.
 
-They go in `/apple-iigs/system` on the board's SD card. On a PC, that is below the directory it is started from, or beside the program. `control.py roms` copies them to the board from `build/roms/apple-iigs`.
+They go in `/systems/roms/apple-iigs` on the board's SD card. On a PC, that is below the directory it is started from, or beside the program. `control.py roms` copies them to the board from `build/roms/apple-iigs`.
 
 | | Size | For | SHA-256 |
 | --- | --- | --- | --- |

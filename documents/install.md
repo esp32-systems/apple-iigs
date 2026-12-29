@@ -28,7 +28,7 @@ If you build it yourself, the file is `source/iigs/build/board/p4/firmware.facto
 
 ### Adding the ROMs and disks
 
-Put the board's SD card in your PC. Make a folder `apple-iigs` on it, and `system` in that, and copy the ROMs there. Disks can go anywhere on the card : the `apple-iigs` folder is a good place. Put the card back in the board and restart it.
+Put the board's SD card in your PC. Make a folder `systems` on it, `roms` in that, and `apple-iigs` in that, and copy the ROMs there. Disks can go anywhere on the card : the `apple-iigs` folder is a good place. Put the card back in the board and restart it.
 
 If any ROMs are missing, it lists them, and waits.
 
