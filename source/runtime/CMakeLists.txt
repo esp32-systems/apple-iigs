@@ -65,8 +65,8 @@ if (NOT EXISTS ${SHARED_DIR}/common)
 endif()
 
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage network roms archive cpu65816 a2video disk2 iwm es5503 adb rtc scc8530 iigs control)
-    if (EXISTS ${LIBDIR}/${part})
+foreach(part common display usb keyboard hid sound storage network roms archive cpu65816 apple-video disk-ii iwm es5503 adb rtc scc8530 iigs control)
+    if (EXISTS ${LIBDIR}/${part}/src)
         include_directories(${LIBDIR}/${part}/include)
     elseif (EXISTS ${SHARED_DIR}/${part})
         include_directories(${SHARED_DIR}/${part}/include)
@@ -122,15 +122,15 @@ file(GLOB_RECURSE SHARED_LIB
     "${SHARED_DIR}/keyboard/src/*.c"
     "${SHARED_DIR}/hid/src/*.c"
     "${LIBDIR}/iigs/src/*.c"
-    "${LIBDIR}/a2video/src/*.c"
-    "${LIBDIR}/disk2/src/*.c"
+    "${PARTS_DIR}/apple-video/src/*.c"
+    "${PARTS_DIR}/disk-ii/src/*.c"
     "${LIBDIR}/iwm/src/*.c"
     "${LIBDIR}/es5503/src/*.c"
     "${LIBDIR}/adb/src/*.c"
     "${LIBDIR}/rtc/src/*.c"
     "${LIBDIR}/scc8530/src/*.c"
     "${SHARED_DIR}/roms/src/*.c"
-    "${LIBDIR}/archive/src/*.c"
+    "${SHARED_DIR}/archive/src/*.c"
     "${LIBDIR}/control/src/*.c"
     "${LIBDIR}/cpu65816/src/*.c"
     "${SHARED_DIR}/network/src/network.c")
