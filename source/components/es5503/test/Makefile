@@ -1,7 +1,7 @@
 #
 #		The Ensoniq. "make" builds and runs it.
 #
-CFLAGS = -O2 -Wall -Werror -DRUNTIME -I../include -I../../common/include
+CFLAGS = -O2 -Wall -Werror -DRUNTIME -I../include -I../../../shared/systems/common/include
 
 all:
 	mkdir -p build
