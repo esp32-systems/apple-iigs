@@ -191,7 +191,7 @@ void MCHAdjustTurbo(int taken,int most) {
 #ifdef RUNTIME
 #define DIRECTORY       ""
 #else
-#define DIRECTORY       "/apple-iigs"
+#define DIRECTORY       "/software/apple-iigs"
 #endif
 #define SAVE_AFTER      (120)                                                       // Frames
 
@@ -221,7 +221,7 @@ static uint32_t _Seconds(void) {
 static void _BatteryName(char *name,int size) { snprintf(name,size,"%s/battery%s.ram",DIRECTORY,(iigs.model == MODEL_ROM03) ? "03" : "01"); }
 
 static void _LoadBattery(void) {
-    char name[32];
+    char name[48];
     _BatteryName(name,sizeof(name));
     memset(iigs.rtc.memory,0,RTC_MEMORY);iigs.rtc.isChanged = false;
     const int32_t h = STGIsAvailable() ? FSOpenMode(name,FSMODE_READ) : -1;
@@ -231,9 +231,9 @@ static void _LoadBattery(void) {
 
 void MCHSaveBattery(void) {
     if (!iigs.rtc.isChanged || !STGIsAvailable()) return;
-    char name[32];
+    char name[48];
     iigs.rtc.isChanged = false;
-    if (DIRECTORY[0] != '\0') FSCreateDirectory(DIRECTORY);
+    if (DIRECTORY[0] != '\0') FSCreateDirectory("/software"),FSCreateDirectory(DIRECTORY);
     _BatteryName(name,sizeof(name));
     const int32_t h = FSOpenMode(name,FSMODE_WRITE | FSMODE_CREATE);
     if (h < 0) return;

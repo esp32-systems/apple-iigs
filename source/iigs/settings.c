@@ -28,8 +28,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/iigs.cfg"
 #else
-#define DIRECTORY       "/apple-iigs"
-#define FILE_NAME       "/apple-iigs/iigs.cfg"                                                      // The rest of the card is for other things.
+#define DIRECTORY       "/software/apple-iigs"
+#define FILE_NAME       "/software/apple-iigs/iigs.cfg"                             // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (2048)                                                      // The most that is read
 #define USUAL_VOLUME    (70)
@@ -94,7 +94,7 @@ bool SETSave(void) {
     for (int i = 0;i < ALL_DRIVES;i++)
         if (MCHWhere(i)[0] == '/' && size < (int)sizeof(data)) size += snprintf(data + size,sizeof(data) - size,"drive%d %s\n",i,MCHWhere(i));
     if (size >= (int)sizeof(data)) return false;
-    if (STGIsAvailable()) FSCreateDirectory(DIRECTORY);                             // A new card hasn't got it.
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory(DIRECTORY); // A new card hasn't got it.
     int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_WRITE | FSMODE_CREATE) : -1;
     if (h < 0) return false;
     bool ok = FSWrite(h,data,size) == size;
