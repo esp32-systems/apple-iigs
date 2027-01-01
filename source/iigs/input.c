@@ -9,7 +9,7 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Print Screen    The menu
+//      Ctrl-F11        The menu
 //      Ctrl-Escape     Turn it off and on (with Left Alt too, it is the IIgs's own way to the Control Panel)
 //      Ctrl-F12        Turbo
 //

@@ -21,5 +21,5 @@
   -state           say where the processor is when it closes
   -samples <file>  save the sound : 16 bit samples, two channels, 48000Hz
 
-Print Screen is the menu, and Scroll Lock the debugger. Ctrl-Escape turns it off and on, and Ctrl-F12 is turbo.
+Ctrl-F11 is the menu, and Scroll Lock the debugger. Ctrl-Escape turns it off and on, and Ctrl-F12 is turbo.
 Left Alt is Command and Right Alt is Option. F12 is Control-Reset, and F11 the Control Panel.
