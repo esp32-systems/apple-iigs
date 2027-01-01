@@ -13,6 +13,7 @@ It needs a C compiler, CMake, SDL3 and Apple's ROMs : [roms.md](roms.md). `build
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
 | `-start <path>` | A disk on the storage, in the first drive that takes one of its size |
 | `-load <file>` | One from anywhere on the PC. What is written to it isn't kept |
 | `-1` `-2` `-s1` `-s2` `-h1` to `-h4` `<path>` | A 3.5 inch, 5.25 inch or hard disk on the storage, in that drive |
